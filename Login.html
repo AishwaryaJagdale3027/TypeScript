@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Form</title>
+    <link rel="stylesheet" href="login.css" />
+    <!-- jQuery -->
+    <script src="./node_modules/jquery/dist/jquery.min.js"></script>
+  </head>
+  <body>
+    <div class="login-container">
+      <h2>Login</h2>
+      <form id="loginform">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter username"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter password"
+            required
+          />
+        </div>
+        <!-- <button id="login-btn" type="submit" class="login-btn">Login</button> -->
+        <!-- <button id="login-btnn" type="button" class="login-btn">Login</button> -->
+        <button
+          id="login-btn"
+          type="button"
+          class="login-btn"
+          onclick="obj.loginUser()"
+        >
+          Login
+        </button>
+        <div class="extra-links">
+          <a href="#">Forgot Password?</a> | <a href="SignUp.html">Sign Up</a>
+        </div>
+      </form>
+    </div>
+    <!-- TypeScript Compiled JS -->
+    <script src="./destination/Login.js"></script>
+  </body>
+</html>

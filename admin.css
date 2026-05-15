@@ -1,0 +1,101 @@
+:root {
+  --dark-head: #1e293b; /* navy blue */
+  --light-blue: #f8fafc; /* soft white */
+  --light-gray: #cbd5e1; /* cool gray */
+  --smoke-white: #e2e8f0; /* light background */
+  --pure-white: #ffffff;
+  --accent-color: #38bdf8; /* sky blue */
+}
+
+/* RESET */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--smoke-white);
+}
+
+/* HEADER */
+.header {
+  background: var(--dark-head);
+  color: var(--pure-white);
+  padding: 20px;
+  text-align: center;
+  border-bottom: 4px solid var(--accent-color);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.header p {
+  margin: 5px 0 0;
+  color: var(--light-gray);
+}
+
+/* CONTAINER */
+.container {
+  padding: 25px;
+}
+
+/* TITLE */
+h2 {
+  color: var(--dark-head);
+  margin-bottom: 15px;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--pure-white);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+table th {
+  background: var(--accent-color);
+  color: var(--pure-white);
+  padding: 12px;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--smoke-white);
+  text-align: center;
+  color: var(--dark-head);
+}
+
+/* ROW HOVER */
+table tbody tr:hover {
+  background: var(--light-blue);
+}
+
+/* DELETE BUTTON */
+.delete-btn {
+  background: #ef4444;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-btn:hover {
+  background: #b91c1c;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  table {
+    font-size: 12px;
+  }
+
+  .header h1 {
+    font-size: 22px;
+  }
+}

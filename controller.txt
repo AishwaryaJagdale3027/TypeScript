@@ -1,0 +1,1317 @@
+//CartController
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using WebApplication1.Models;
+
+namespace WebApplication1.Controllers
+{
+    public class CartController : ApiController
+    {
+        //reference var
+        SqlConnection sqlCon;
+        SqlCommand sqlcmd;
+        SqlDataReader dataReader;
+        //connection string
+        string connstr = ConfigurationManager.ConnectionStrings["constr"].ConnectionString;
+
+        //  GET CART DATA 
+        [HttpGet]
+        [Route("api/Cart/FetchCartData")]
+        public List<Cart> FetchCartData(int userId)
+        {
+            List<Cart> list = new List<Cart>();
+            using (sqlCon = new SqlConnection(connstr))
+            {
+                // Fixed Table Name: Courses instead of Product
+                string query = @"SELECT c.CartId, c.UserID, c.CourseId, c.CartQuantity, c.Price, 
+                         p.CourseName, p.CourseImg 
+                         FROM Cart c 
+                         INNER JOIN Courses p ON c.CourseId = p.CourseId 
+                         WHERE c.UserID = @UserID";
+
+                sqlcmd = new SqlCommand(query, sqlCon);
+                sqlcmd.Parameters.AddWithValue("@UserID", userId);
+                sqlCon.Open();
+                dataReader = sqlcmd.ExecuteReader();
+
+                while (dataReader.Read())
+                {
+                    list.Add(new Cart
+                    {
+                        CartId = Convert.ToInt32(dataReader["CartId"]),
+                        UserID = Convert.ToInt32(dataReader["UserID"]),
+                        CourseId = Convert.ToInt32(dataReader["CourseId"]),
+                        CartQuantity = Convert.ToInt32(dataReader["CartQuantity"]),
+                        Price = Convert.ToDouble(dataReader["Price"]),
+                        CourseName = dataReader["CourseName"].ToString(),
+                        CourseImg = dataReader["CourseImg"].ToString()
+                    });
+                }
+            }
+            return list;
+        }
+        //  INSERT INTO CART 
+        [HttpPost]
+        public string InsertCart(Cart ct)
+        {
+            using (sqlCon = new SqlConnection(connstr))
+            {
+                string query = @"INSERT INTO Cart(UserID, CourseId, CartQuantity, Price) 
+                                 VALUES(@uid, @pid, @qty, @price)";
+                #region
+                sqlcmd = new SqlCommand(query, sqlCon);
+                sqlcmd.Parameters.AddWithValue("@uid", ct.UserID);
+                sqlcmd.Parameters.AddWithValue("@pid", ct.CourseId);
+                sqlcmd.Parameters.AddWithValue("@qty", ct.CartQuantity);
+                sqlcmd.Parameters.AddWithValue("@price", ct.Price);
+
+                sqlCon.Open();
+                int rowsAffected = sqlcmd.ExecuteNonQuery();
+
+                return rowsAffected > 0
+                    ? "Cart item inserted successfully."
+                    : "Insert failed.";
+                #endregion
+            }
+        }
+
+        //  UPDATE QUANTITY 
+        [HttpPut]
+        public string UpdateQuantity(int cartId, int amount)
+        {
+            using (sqlCon = new SqlConnection(connstr))
+            {
+                sqlCon.Open();
+
+                string query = @"UPDATE Cart 
+                                 SET CartQuantity = CartQuantity + @amt 
+                                 WHERE CartId = @cid AND CartQuantity + @amt >= 0";
+                #region
+                sqlcmd = new SqlCommand(query, sqlCon);
+                sqlcmd.Parameters.AddWithValue("@amt", amount);
+                sqlcmd.Parameters.AddWithValue("@cid", cartId);
+
+                int rows = sqlcmd.ExecuteNonQuery();
+
+                return rows > 0
+                    ? "Quantity updated successfully"
+                    : "Update failed";
+                #endregion
+            }
+        }
+
+        //  DELETE SINGLE ITEM 
+        [HttpDelete]
+        public string DeleteFromCart(int id)
+        {
+            using (sqlCon = new SqlConnection(connstr))
+            {
+                string query = "DELETE FROM Cart WHERE CartId = @id";
+
+                sqlcmd = new SqlCommand(query, sqlCon);
+                sqlcmd.Parameters.AddWithValue("@id", id);
+
+                sqlCon.Open();
+                sqlcmd.ExecuteNonQuery();
+            }
+
+            return "Item Deleted from Cart Successfully!";
+        }
+
+        // CLEAR FULL CART 
+        [HttpDelete]
+        [Route("api/Cart/ClearCart")]
+        public IHttpActionResult ClearCart(int userId)
+        {
+            using (sqlCon = new SqlConnection(connstr))
+            {
+                string query = "DELETE FROM Cart WHERE UserID = @uid";
+
+                sqlcmd = new SqlCommand(query, sqlCon);
+                sqlcmd.Parameters.AddWithValue("@uid", userId);
+
+                sqlCon.Open();
+                #region
+                int rows = sqlcmd.ExecuteNonQuery();
+
+                if (rows > 0)
+                    return Ok("Cart cleared successfully");
+                else
+                    return Ok("Cart already empty");
+                #endregion
+            }
+        }
+    }
+}
+
+
+//userController
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using WebApplication1.Models;
+
+namespace WebApplication1.Controllers
+{
+    public class UserController : ApiController
+    {
+        //reference variable
+        SqlConnection sqlcon;
+        SqlCommand sqlcmd;
+        SqlDataReader dataReader;
+        //connection string
+        string connstr = ConfigurationManager.ConnectionStrings["constr"].ConnectionString;
+
+        //  GET USER DATA 
+        [HttpGet]
+        public List<UserDetails> FetchUserDetails()
+        {
+            try
+            {
+                List<UserDetails> list = new List<UserDetails>();
+                using (sqlcon = new SqlConnection(connstr))
+                {
+                    string query = "SELECT UserID, UserName, UserEmail,UserPassword, TypeId FROM UserDetails ";
+                    sqlcmd = new SqlCommand(query, sqlcon);
+                    //connection open
+                    sqlcon.Open();
+                    //executing select statment
+                    dataReader = sqlcmd.ExecuteReader();
+                    #region
+                    while (dataReader.Read())
+                    {
+                        UserDetails userd = new UserDetails();
+                        userd.UserID = Convert.ToInt32(dataReader["UserID"]);
+                        userd.UserName = dataReader["UserName"].ToString();
+                        userd.UserPassword = dataReader["UserPassword"].ToString();
+                        userd.UserEmail = dataReader["UserEmail"].ToString();
+                        userd.TypeId = Convert.ToInt32(dataReader["TypeId"]);
+                        //add in list
+                        list.Add(userd);
+                    }
+                    #endregion
+                }
+
+                return list;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+
+        }
+
+        // FETCH ONLY ADMINS
+        // TypeId 1  Admin
+        [HttpGet]
+        [Route("api/User/Admins")]
+        public List<UserDetails> FetchAdmins()
+        {
+            List<UserDetails> list = new List<UserDetails>();
+            using (sqlcon = new SqlConnection(connstr))
+            {
+                string query = "SELECT UserID, UserName, UserEmail, TypeId FROM UserDetails WHERE TypeId = 1";
+
+                sqlcmd = new SqlCommand(query, sqlcon);
+                sqlcon.Open();
+                //execute select query
+                dataReader = sqlcmd.ExecuteReader();
+                #region
+                while (dataReader.Read())
+                {
+                    UserDetails admin = new UserDetails();
+
+                    admin.UserID = Convert.ToInt32(dataReader["UserID"]);
+                    admin.UserName = dataReader["UserName"].ToString();
+                    admin.UserEmail = dataReader["UserEmail"].ToString();
+                    admin.TypeId = Convert.ToInt32(dataReader["TypeId"]);
+
+                    list.Add(admin);
+                }
+                #endregion
+            }
+            return list;
+        }
+
+
+        [HttpPost]
+        //insert user /admin details in db
+        public string InsertUserDetails(UserDetails userd)
+        {
+            using (sqlcon = new SqlConnection(connstr))
+            {
+                // If no TypeId then set USER
+                if (userd.TypeId == 0)
+                {
+                    userd.TypeId = 2;
+                }
+                string query = "insert into UserDetails(UserName,UserEmail,UserPassword,UserConfirmPassword,TypeId) values(@username,@useremail,@userpwd,@conpwd,@typeid)";
+                sqlcmd = new SqlCommand(query, sqlcon);
+                sqlcmd.Parameters.AddWithValue("@username", userd.UserName);
+                sqlcmd.Parameters.AddWithValue("@useremail", userd.UserEmail);
+                sqlcmd.Parameters.AddWithValue("@userpwd", userd.UserPassword);
+                sqlcmd.Parameters.AddWithValue("@conpwd", userd.UserConfirmPassword);
+                sqlcmd.Parameters.AddWithValue("@typeid", userd.TypeId);
+
+                //connection open
+                sqlcon.Open();
+                sqlcmd.ExecuteNonQuery();
+            }
+            if (userd.TypeId == 1)
+                return "Admin Added Successfully";
+
+            return "Inserted UserDetails Successfully";
+        }
+
+        [HttpDelete]
+        //delete user/admin 
+        public string Deleteuser(int id)
+        {
+            using (sqlcon = new SqlConnection(connstr))
+            {
+                sqlcon.Open();
+
+                #region // Find user type
+                string typeQuery = "SELECT TypeId FROM UserDetails WHERE UserId=@id";
+                sqlcmd = new SqlCommand(typeQuery, sqlcon);
+                sqlcmd.Parameters.AddWithValue("@id", id);
+
+                object result = sqlcmd.ExecuteScalar();
+                if (result == null)
+                {
+                    return "Not found data";
+                }
+                int typeId = Convert.ToInt32(result);
+                #endregion
+                #region// If admin, check admin count
+                if (typeId == 1)
+                {
+                    string countQuery = "SELECT COUNT(*) FROM UserDetails WHERE TypeId = 1";
+                    SqlCommand countCmd = new SqlCommand(countQuery, sqlcon);
+
+                    int adminCount = Convert.ToInt32(countCmd.ExecuteScalar());
+
+                    if (adminCount <= 1)
+                    {
+                        return "Cannot delete last admin";
+                    }
+                }
+                #endregion
+                // Delete user/admin
+                string deleteQuery = "DELETE FROM UserDetails WHERE UserId=@id";
+                sqlcmd = new SqlCommand(deleteQuery, sqlcon);
+                sqlcmd.Parameters.AddWithValue("@id", id);
+
+                sqlcmd.ExecuteNonQuery();
+            }
+
+            return "Deleted Successfully";
+        }
+    }
+}
+
+
+//categoryController
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using WebApplication1.Models;
+
+namespace WebApplication1.Controllers
+{
+    public class CategoryController : ApiController
+    {
+        //reference vriable
+        SqlCommand sqlcmd;
+        SqlConnection sqlcon;
+        SqlDataReader dataReader;
+        string connstr = ConfigurationManager.ConnectionStrings["constr"].ConnectionString;
+
+        [HttpGet]
+        //fetch category name from database
+        public List<Category> FetchCategory()
+        {
+            List<Category> list = new List<Category>();
+            using (sqlcon = new SqlConnection(connstr))
+            {
+
+                string query = "select * from Category";
+                sqlcmd = new SqlCommand(query, sqlcon);
+                sqlcon.Open();
+                //execute Select statement
+                dataReader = sqlcmd.ExecuteReader();
+                #region
+                while (dataReader.Read())
+                {
+                    Category category = new Category();
+                    category.CategoryId = Convert.ToInt32(dataReader["CategoryId"]);
+                    category.CategoryName = dataReader["CategoryName"].ToString();
+                    list.Add(category);
+                }
+                #endregion
+            }
+            return list;
+        }
+    }
+}
+
+
+
+//EnrollementController
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data.SqlClient;
+using System.Web.Http;
+using WebApplication1.Models;
+
+namespace WebApplication1.Controllers
+{
+    public class EnrollementController : ApiController
+    {
+        // REFERENCE VARIABLES
+
+        SqlConnection sqlCon;
+        SqlCommand sqlcmd;
+        SqlDataReader dataReader;
+
+        // CONNECTION STRING
+
+        string connstr =
+            ConfigurationManager
+            .ConnectionStrings["constr"]
+            .ConnectionString;
+
+        // FETCH ENROLLED COURSES
+
+        [HttpGet]
+        [Route("api/Enrollement/FetchEnrollment")]
+
+        public List<Enrollement> FetchEnrollment(int userId)
+        {
+            // LIST OBJECT
+
+            List<Enrollement> list =
+                new List<Enrollement>();
+
+            using (sqlCon =
+                new SqlConnection(connstr))
+            {
+                // QUERY
+
+                string query = @"
+
+                    SELECT
+                        e.EnrollId,
+                        e.UserID,
+                        e.CourseId,
+                        e.EnrollmentDate,
+                        c.CourseName,
+                        c.CourseImg,
+                        c.Price
+
+                    FROM Enrollments e
+
+                    INNER JOIN Courses c
+                    ON e.CourseId = c.CourseId
+
+                    WHERE e.UserID = @uid
+
+                ";
+
+                // COMMAND
+
+                sqlcmd =
+                    new SqlCommand(query, sqlCon);
+
+                // PARAMETER
+
+                sqlcmd.Parameters.AddWithValue(
+                    "@uid",
+                    userId
+                );
+
+                // OPEN CONNECTION
+
+                sqlCon.Open();
+
+                // EXECUTE READER
+
+                dataReader =
+                    sqlcmd.ExecuteReader();
+
+                // LOOP
+
+                while (dataReader.Read())
+                {
+                    Enrollement en =
+                        new Enrollement()
+                        {
+                            EnrollId =
+                                Convert.ToInt32(
+                                    dataReader["EnrollId"]
+                                ),
+
+                            UserID =
+                                Convert.ToInt32(
+                                    dataReader["UserID"]
+                                ),
+
+                            CourseId =
+                                Convert.ToInt32(
+                                    dataReader["CourseId"]
+                                ),
+
+                            EnrollmentDate =
+                                dataReader["EnrollmentDate"]
+                                .ToString(),
+
+                            CourseName =
+                                dataReader["CourseName"]
+                                .ToString(),
+
+                            CourseImg =
+                                dataReader["CourseImg"]
+                                .ToString(),
+
+                            Price =
+                                Convert.ToInt32(
+                                    dataReader["Price"]
+                                )
+                        };
+
+                    // ADD TO LIST
+
+                    list.Add(en);
+                }
+
+                // CLOSE CONNECTION
+
+                sqlCon.Close();
+            }
+
+            // RETURN LIST
+
+            return list;
+        }
+
+        // INSERT ENROLLMENT
+
+        [HttpPost]
+        [Route("api/Enrollement/InsertEnrollment")]
+
+        public string InsertEnrollment(
+            Enrollement en
+        )
+        {
+            using (sqlCon =
+                new SqlConnection(connstr))
+            {
+                // OPEN CONNECTION
+
+                sqlCon.Open();
+
+                // CHECK DUPLICATE
+
+                string checkQuery = @"
+
+                    SELECT COUNT(*)
+
+                    FROM Enrollments
+
+                    WHERE UserID = @uid
+                    AND CourseId = @cid
+
+                ";
+
+                sqlcmd =
+                    new SqlCommand(
+                        checkQuery,
+                        sqlCon
+                    );
+
+                // PARAMETERS
+
+                sqlcmd.Parameters.AddWithValue(
+                    "@uid",
+                    en.UserID
+                );
+
+                sqlcmd.Parameters.AddWithValue(
+                    "@cid",
+                    en.CourseId
+                );
+
+                // EXECUTE SCALAR
+
+                int count =
+                    Convert.ToInt32(
+                        sqlcmd.ExecuteScalar()
+                    );
+
+                // ALREADY EXISTS
+
+                if (count > 0)
+                {
+                    return
+                        "Student already enrolled in this course";
+                }
+
+                // INSERT QUERY
+
+                string insertQuery = @"
+
+                    INSERT INTO Enrollments
+                    (
+                        UserID,
+                        CourseId,
+                        EnrollmentDate
+                    )
+
+                    VALUES
+                    (
+                        @uid,
+                        @cid,
+                        @edate
+                    )
+
+                ";
+
+                sqlcmd =
+                    new SqlCommand(
+                        insertQuery,
+                        sqlCon
+                    );
+
+                // PARAMETERS
+
+                sqlcmd.Parameters.AddWithValue(
+                    "@uid",
+                    en.UserID
+                );
+
+                sqlcmd.Parameters.AddWithValue(
+                    "@cid",
+                    en.CourseId
+                );
+
+                sqlcmd.Parameters.AddWithValue(
+                    "@edate",
+                    DateTime.Now
+                );
+
+                // EXECUTE QUERY
+
+                int rows =
+                    sqlcmd.ExecuteNonQuery();
+
+                // CHECK ROWS
+
+                if (rows > 0)
+                {
+                    return
+                        "Enrollment Successful";
+                }
+
+                else
+                {
+                    return
+                        "Enrollment Failed";
+                }
+            }
+        }
+
+        // DELETE ENROLLMENT
+
+        [HttpDelete]
+        [Route("api/Enrollement/DeleteEnrollment")]
+
+        public string DeleteEnrollment(int id)
+        {
+            using (sqlCon =
+                new SqlConnection(connstr))
+            {
+                // DELETE QUERY
+
+                string query = @"
+
+                    DELETE FROM Enrollments
+
+                    WHERE EnrollId = @id
+
+                ";
+
+                sqlcmd =
+                    new SqlCommand(
+                        query,
+                        sqlCon
+                    );
+
+                // PARAMETER
+
+                sqlcmd.Parameters.AddWithValue(
+                    "@id",
+                    id
+                );
+
+                // OPEN CONNECTION
+
+                sqlCon.Open();
+
+                // EXECUTE QUERY
+
+                int rows =
+                    sqlcmd.ExecuteNonQuery();
+
+                // CHECK ROWS
+
+                if (rows > 0)
+                {
+                    return
+                        "Enrollment Deleted Successfully";
+                }
+
+                else
+                {
+                    return
+                        "Delete Failed";
+                }
+            }
+        }
+
+        // PAYMENT METHOD
+
+        [HttpPost]
+        [Route("api/Enrollement/Payment")]
+
+        public IHttpActionResult MakePayment(
+            int userId,
+            string cardType
+        )
+        {
+            // CHECK CARD TYPE
+
+            if (
+                cardType.ToLower() == "debit"
+                ||
+                cardType.ToLower() == "credit"
+            )
+            {
+                return Ok(
+                    "Payment Successful using "
+                    + cardType +
+                    " Card"
+                );
+            }
+
+            else
+            {
+                return BadRequest(
+                    "Invalid Card Type"
+                );
+            }
+        }
+    }
+}
+
+
+
+//CoursesController
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using WebApplication1.Models;
+
+namespace WebApplication1.Controllers
+{
+    public class CoursesController : ApiController
+    {
+        // SQL objects for database connection and execution
+        SqlCommand sqlcmd;
+        SqlConnection sqlcon;
+        SqlDataReader dataReader;
+
+        // Connection string from Web.config
+        string connstr = ConfigurationManager.ConnectionStrings["constr"].ConnectionString;
+
+        // GET ALL COURSES
+        [HttpGet]
+        [Route("api/Courses/all")]
+        public List<Courses> GetAllCourses()
+        {
+            try
+            {
+                List<Courses> list = new List<Courses>();
+
+                using (sqlcon = new SqlConnection(connstr))
+                {
+                    string query = "SELECT * FROM Courses";
+                    sqlcmd = new SqlCommand(query, sqlcon);
+
+                    sqlcon.Open();
+                    dataReader = sqlcmd.ExecuteReader();
+
+                    while (dataReader.Read())
+                    {
+                        Courses course = new Courses();
+
+                        course.CourseId = Convert.ToInt32(dataReader["CourseId"]);
+                        course.CourseName = dataReader["CourseName"].ToString();
+                        course.CourseDesc = dataReader["CourseDesc"].ToString();
+                        course.CourseImg = dataReader["CourseImg"].ToString();
+                        course.Price = Convert.ToDouble(dataReader["Price"]);
+                        course.CategoryId = Convert.ToInt32(dataReader["CategoryId"]);
+
+                        list.Add(course);
+                    }
+                }
+
+                return list;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        // GET COURSES BY CATEGORY
+        [HttpGet]
+        [Route("api/Courses")]
+        public List<Courses> GetCoursesByCategory(int categoryId)
+        {
+            try
+            {
+                List<Courses> list = new List<Courses>();
+
+                using (sqlcon = new SqlConnection(connstr))
+                {
+                    string query = "SELECT * FROM Courses WHERE CategoryId = @categoryId";
+                    sqlcmd = new SqlCommand(query, sqlcon);
+
+                    sqlcmd.Parameters.AddWithValue("@categoryId", categoryId);
+
+                    sqlcon.Open();
+                    dataReader = sqlcmd.ExecuteReader();
+
+                    while (dataReader.Read())
+                    {
+                        Courses course = new Courses();
+
+                        course.CourseId = Convert.ToInt32(dataReader["CourseId"]);
+                        course.CourseName = dataReader["CourseName"].ToString();
+                        course.CourseDesc = dataReader["CourseDesc"].ToString();
+                        course.CourseImg = dataReader["CourseImg"].ToString();
+                        course.Price = Convert.ToDouble(dataReader["Price"]);
+                        course.CategoryId = Convert.ToInt32(dataReader["CategoryId"]);
+
+                        list.Add(course);
+                    }
+                }
+
+                return list;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+       // GET COURSES BY INSTRUCTOR
+        [HttpGet]
+        [Route("api/Courses/InstructorCourses")]
+        public List<Courses> GetInstructorCourses(int userId)
+        {
+            try
+            {
+                List<Courses> list = new List<Courses>();
+                using (SqlConnection sqlcon = new SqlConnection(connstr))
+                {
+                    string query = "SELECT * FROM Courses WHERE InstructorId = @uid";
+                    using (SqlCommand sqlcmd = new SqlCommand(query, sqlcon))
+                    {
+                        sqlcmd.Parameters.AddWithValue("@uid", userId);
+                        sqlcon.Open();
+                        using (SqlDataReader dataReader = sqlcmd.ExecuteReader())
+                        {
+                            while (dataReader.Read())
+                            {
+                                list.Add(new Courses
+                                {
+                                    CourseId = Convert.ToInt32(dataReader["CourseId"]),
+                                    CourseName = dataReader["CourseName"].ToString(),
+                                    CourseDesc = dataReader["CourseDesc"].ToString(),
+                                    CourseImg = dataReader["CourseImg"].ToString(),
+                                    Price = Convert.ToDouble(dataReader["Price"]),
+                                    CategoryId = Convert.ToInt32(dataReader["CategoryId"]),
+                                    InstructorId = Convert.ToInt32(dataReader["InstructorId"])
+                                });
+                            }
+                        }
+                    }
+                }
+                return list;
+            }
+            catch (Exception) { return null; }
+        }
+
+
+
+        // INSERT COURSE
+        [HttpPost]
+        [Route("api/Courses")]
+        public string InsertCourse(Courses course)
+        {
+            try
+            {
+                using (sqlcon = new SqlConnection(connstr))
+                {
+                    string query = @"INSERT INTO Courses
+                                    (CourseName, CourseDesc, CourseImg, Price, CategoryId,InstructorId)
+                                    VALUES
+                                    (@name, @desc, @img, @price, @categoryId,@insId)";
+
+                    sqlcmd = new SqlCommand(query, sqlcon);
+
+                    sqlcmd.Parameters.AddWithValue("@name", course.CourseName);
+                    sqlcmd.Parameters.AddWithValue("@desc", course.CourseDesc);
+                    sqlcmd.Parameters.AddWithValue("@img", course.CourseImg);
+                    sqlcmd.Parameters.AddWithValue("@price", course.Price);
+                    sqlcmd.Parameters.AddWithValue("@categoryId", course.CategoryId);
+                    sqlcmd.Parameters.AddWithValue("@insId", course.InstructorId);
+
+                    sqlcon.Open();
+                    sqlcmd.ExecuteNonQuery();
+                }
+
+                return "Course Inserted Successfully";
+            }
+            catch (Exception ex)
+            {
+                return ex.Message;
+            }
+        }
+
+        // UPDATE COURSE
+        // UPDATE COURSE
+        [HttpPut]
+        [Route("api/Courses")]
+        public string UpdateCourse(Courses course)
+        {
+            try
+            {
+                using (sqlcon = new SqlConnection(connstr))
+                {
+                    string query = @"UPDATE Courses 
+                             SET CourseName = @name,
+                                 CourseDesc = @desc,
+                                 CourseImg = @img,
+                                 Price = @price,
+                                 CategoryId = @categoryId,
+                                 InstructorId = @insId
+                             WHERE CourseId = @id";
+
+                    sqlcmd = new SqlCommand(query, sqlcon);
+
+                    sqlcmd.Parameters.AddWithValue("@id", course.CourseId);
+                    sqlcmd.Parameters.AddWithValue("@name", course.CourseName);
+                    sqlcmd.Parameters.AddWithValue("@desc", course.CourseDesc);
+                    sqlcmd.Parameters.AddWithValue("@img", course.CourseImg);
+                    sqlcmd.Parameters.AddWithValue("@price", course.Price);
+                    sqlcmd.Parameters.AddWithValue("@categoryId", course.CategoryId);
+                    sqlcmd.Parameters.AddWithValue("@insId", course.InstructorId);
+
+                    sqlcon.Open();
+
+                    int rows = sqlcmd.ExecuteNonQuery();
+
+                    if (rows > 0)
+                    {
+                        return "Course Updated Successfully";
+                    }
+                    else
+                    {
+                        return "Course Not Found";
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                return ex.Message;
+            }
+        }
+
+        // DELETE COURSE
+        [HttpDelete]
+        [Route("api/Courses")]
+        public string DeleteCourse(int id)
+        {
+            try
+            {
+                using (sqlcon = new SqlConnection(connstr))
+                {
+                    string query = "DELETE FROM Courses WHERE CourseId = @id";
+                    sqlcmd = new SqlCommand(query, sqlcon);
+
+                    sqlcmd.Parameters.AddWithValue("@id", id);
+
+                    sqlcon.Open();
+                    sqlcmd.ExecuteNonQuery();
+                }
+
+                return "Course Deleted Successfully";
+            }
+            catch (Exception ex)
+            {
+                return ex.Message;
+            }
+        }
+
+    }
+}
+
+
+
+//BillDetailsController
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using WebApplication1.Models;
+
+namespace WebApplication1.Controllers
+{
+    public class BillDetailsController : ApiController
+    {
+        //  reference var
+        SqlConnection sqlcon;
+        SqlCommand sqlcmd;
+        SqlDataReader dataReader;
+
+        string connStr = ConfigurationManager.ConnectionStrings["conStr"].ConnectionString;
+
+        //  CREATE BILL 
+        [HttpPost]
+        [Route("api/Bill/CreateBill")]
+        public IHttpActionResult CreateBill(int userId, List<BillDetails> cartItems)
+        {
+            int billId = 0;
+
+            try
+            {
+                using (sqlcon = new SqlConnection(connStr))
+                {
+                    sqlcon.Open();
+
+                    // Insert into Bill table
+                    string billQuery = "INSERT INTO Bill(UserID) OUTPUT INSERTED.BillID VALUES(@UserID)";
+                    sqlcmd = new SqlCommand(billQuery, sqlcon);
+                    sqlcmd.Parameters.AddWithValue("@UserID", userId);
+
+                    billId = (int)sqlcmd.ExecuteScalar();
+
+                    #region// Insert into BillDetails table
+                    foreach (var item in cartItems)
+                    {
+                        string detailQuery = @"INSERT INTO BillDetails
+                                               (BillID, CourseId, BillQty, BillAmt)
+                                               VALUES (@BillID, @CourseId, @Qty, @Amt)";
+
+                        sqlcmd = new SqlCommand(detailQuery, sqlcon);
+                        sqlcmd.Parameters.AddWithValue("@BillID", billId);
+                        sqlcmd.Parameters.AddWithValue("@CourseId", item.CourseId);
+                        sqlcmd.Parameters.AddWithValue("@Qty", item.BillQty);
+                        sqlcmd.Parameters.AddWithValue("@Amt", item.BillAmt);
+
+                        sqlcmd.ExecuteNonQuery();
+                    }
+                    #endregion
+                }
+
+                return Ok(new { message = "Bill Created Successfully", BillID = billId });
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+        //  GET USER BILLS 
+        [HttpGet]
+        [Route("api/Bill/GetBillsByUser/{userId}")]
+
+        public List<Bill> GetBillsByUser(int userId)
+        {
+            List<Bill> list = new List<Bill>();
+
+            using (sqlcon = new SqlConnection(connStr))
+            {
+                string query = "SELECT * FROM Bill WHERE UserID = @UserID";
+                sqlcmd = new SqlCommand(query, sqlcon);
+                sqlcmd.Parameters.AddWithValue("@UserID", userId);
+
+                sqlcon.Open();
+                dataReader = sqlcmd.ExecuteReader();
+
+                while (dataReader.Read())
+                {
+                    list.Add(new Bill
+                    {
+                        BillId = Convert.ToInt32(dataReader["BillId"]),
+                        UserID = Convert.ToInt32(dataReader["UserID"])
+                    });
+                }
+            }
+
+            return list;
+        }
+
+        //  GET BILL DETAILS 
+        [HttpGet]
+        [Route("api/Bill/GetBillDetails/{billId}")]
+        public List<object> GetBillDetails(int billId)
+        {
+            List<object> list = new List<object>();
+
+            using (sqlcon = new SqlConnection(connStr))
+            {
+                string query = @"
+                    SELECT bd.BillDetailsID, bd.BillID, bd.CourseId,
+                           p.CourseName, p.Price,
+                           bd.BillQty, bd.BillAmt
+                    FROM BillDetails bd
+                    INNER JOIN Courses p ON bd.CourseId = p.CourseId
+                    WHERE bd.BillID = @BillID";
+
+                sqlcmd = new SqlCommand(query, sqlcon);
+                sqlcmd.Parameters.AddWithValue("@BillID", billId);
+
+                sqlcon.Open();
+                dataReader = sqlcmd.ExecuteReader();
+
+                while (dataReader.Read())
+                {
+                    list.Add(new
+                    {
+                        BillDetailsID = Convert.ToInt32(dataReader["BillDetailsID"]),
+                        BillID = Convert.ToInt32(dataReader["BillID"]),
+                        CourseId = Convert.ToInt32(dataReader["CourseId"]),
+                        CourseName = dataReader["CourseName"].ToString(),
+                        Price = Convert.ToDouble(dataReader["Price"]),
+                        Quantity = Convert.ToInt32(dataReader["BillQty"]),
+                        Amount = Convert.ToInt32(dataReader["BillAmt"])
+                    });
+                }
+            }
+
+            return list;
+        }
+
+        //  ADMIN - GET ALL ORDERS 
+        [HttpGet]
+        [Route("api/Bill/GetAllOrders")]
+        public List<object> GetAllOrders()
+        {
+            List<object> list = new List<object>();
+
+            using (sqlcon = new SqlConnection(connStr))
+            {
+                string query = @"
+                    SELECT b.BillId, b.UserID,
+                           bd.CourseId,
+                           p.CourseName, p.Price,
+                           bd.BillQty, bd.BillAmt
+                    FROM Bill b
+                    INNER JOIN BillDetails bd ON b.BillId = bd.BillID
+                    INNER JOIN Courses p ON bd.CourseId = p.CourseId
+                    ORDER BY b.BillId DESC";
+
+                sqlcmd = new SqlCommand(query, sqlcon);
+
+                sqlcon.Open();
+                dataReader = sqlcmd.ExecuteReader();
+
+                while (dataReader.Read())
+                {
+                    list.Add(new
+                    {
+                        BillId = Convert.ToInt32(dataReader["BillId"]),
+                        UserID = Convert.ToInt32(dataReader["UserID"]),
+                        CourseId = Convert.ToInt32(dataReader["CourseId"]),
+                        ProdCourseNameName = dataReader["CourseName"].ToString(),
+                        Price = Convert.ToDouble(dataReader["Price"]),
+                        Quantity = Convert.ToInt32(dataReader["BillQty"]),
+                        Amount = Convert.ToInt32(dataReader["BillAmt"])
+                    });
+                }
+            }
+
+            return list;
+        }
+    }
+}
+
+
+
+models
+//Cart
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace WebApplication1.Models
+{
+    public class Cart
+    {
+        //creating properties
+        public int CartId { get; set; }
+        public int UserID { get; set; }
+        public int CourseId { get; set; }
+        public int CartQuantity { get; set; }
+        public int Price { get; set; }
+        public string CourseName { get; set; }
+        public string CourseImg { get; set; }
+    }
+}
+
+
+//userDetails
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace WebApplication1.Models
+{
+    public class UserDetails
+    {
+        //creating properties
+        public int UserID { get; set; }
+        public string UserName { get; set; }
+        public string UserEmail { get; set; }
+        public string UserPassword { get; set; }
+        public string UserConfirmPassword { get; set; }
+        public int TypeId { get; set; }
+    }
+}
+
+//courses
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace WebApplication1.Models
+{
+    public class Courses
+    {
+        //creating properties
+        public int CourseId { get; set; }
+        public string CourseName { get; set; }
+        public string CourseDesc { get; set; }
+        public string CourseImg { get; set; }
+        public double Price { get; set; }
+        public int CategoryId { get; set; }
+    }
+}
+
+
+//enrollementt
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace WebApplication1.Models
+{
+    public class Enrollement
+    {
+        //creating properties
+        public int EnrollId { get; set; }
+        public int UserID { get; set; }
+        public int CourseId { get; set; }
+        public string EnrollmentDate { get; set; }
+        public string CourseName { get;  set; }
+        public string CourseImg { get;  set; }
+        public int Price { get;  set; }
+    }
+}
+
+
+
+//Bill
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace WebApplication1.Models
+{
+    public class Bill
+    {
+        //creating properties
+        public int BillId { get; set; }
+        public int UserID { get; set; }
+    }
+}
+
+
+//Billdetails
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace WebApplication1.Models
+{
+    public class BillDetails
+    {
+        //creating properties
+        public int BilDetailsId { get; set; }
+        public int BillId { get; set; }
+        public int CourseId { get; set; }
+        public int BillQty { get; set; }
+        public int BillAmt { get; set; }
+    }
+}
+
+//category
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace WebApplication1.Models
+{
+    public class Category
+    {
+        //creating properties
+        public int CategoryId { get; set; }
+        public string CategoryName { get; set; }
+    }
+}

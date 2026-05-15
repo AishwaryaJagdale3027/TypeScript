@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Courses</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="Home.css" />
+    <link rel="stylesheet" href="category.css" />
+    <!-- jQuery -->
+    <script src="./node_modules/jquery/dist/jquery.min.js"></script>
+  </head>
+
+  <body>
+    <!-- HEADER PART -->
+
+    <header>
+      <nav class="navbar flex between">
+        <!-- LOGO -->
+
+        <a href="./Home.html" class="logo">
+          <i><b>QuickLearn.</b></i>
+        </a>
+
+        <!-- DESKTOP MENU -->
+
+        <ul class="nav-links flex">
+          <li><a href="./Home.html">Home</a></li>
+
+          <li><a href="#">About</a></li>
+
+          <li><a href="#">Contact</a></li>
+
+          <!-- COURSES DROPDOWN -->
+
+          <li class="dropdown nav-links flex">
+            <a>Courses</a>
+
+            <ul class="dropdown-menu" id="ddlCategory">
+              <!-- Dynamic categories -->
+            </ul>
+          </li>
+        </ul>
+
+        <!-- ICONS -->
+
+        <div class="icons flex">
+          <!-- CART -->
+
+          <a href="./addToCart.html" class="cart-icon">
+            <i
+              class="fa-solid fa-cart-arrow-down icon"
+              style="color: rgb(183, 196, 219)"
+            ></i>
+
+            <span class="cart-Counter">0</span>
+          </a>
+
+          <!-- LOGIN -->
+
+          <a href="Login.html" class="login">
+            <i
+              class="fa-solid fa-circle-user icon"
+              style="color: rgb(208, 215, 228)"
+            ></i>
+          </a>
+
+          <!-- LOGOUT -->
+
+          <a href="#" class="logout" onclick="logout()" style="display: none">
+            <i
+              class="fa-solid fa-right-from-bracket icon"
+              style="color: rgb(208, 215, 228)"
+            ></i>
+          </a>
+
+          <!-- HAMBURGER -->
+
+          <a href="#" class="hamburger">
+            <i
+              class="fa-solid fa-bars icon"
+              style="color: rgb(183, 196, 219)"
+            ></i>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN SECTION -->
+
+    <main class="eyeGlass-section">
+      <!-- PAGE HEADING -->
+
+      <div class="headings">
+        <h3>Explore Our Popular Courses</h3>
+
+        <p class="para-eyeglass">
+          Learn from top instructors and build your skills with practical,
+          industry-focused online courses.
+        </p>
+      </div>
+
+      <!-- PRODUCT / COURSE CARDS -->
+
+      <div id="product-Details" class="eyeGlass-row"></div>
+    </main>
+
+    <!-- FOOTER PART -->
+
+    <footer>
+      <div class="footer-container">
+        <div class="flex-wrapper">
+          <!-- LEFT FOOTER -->
+
+          <div class="footer-wrapper">
+            <a href="" class="logo2">
+              <i><b>QuickLearn.</b></i>
+            </a>
+
+            <p class="para">
+              Join interactive online courses and learn from industry experts.
+              <br />
+              Start your journey toward success with our LMS platform.
+            </p>
+
+            <!-- SOCIAL ICONS -->
+
+            <div class="flex gap-2" style="gap: 2rem">
+              <a href="https://x.com/?lang=en-in" class="social-icons">
+                <i
+                  class="fa-brands fa-x-twitter"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-instagram"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-facebook-f"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-google-plus-g"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- RIGHT FOOTER -->
+
+          <div class="footer-list">
+            <!-- CATEGORY -->
+
+            <div>
+              <ul>
+                <li><h4>Our Categories</h4></li>
+
+                <li>
+                  <a href="#" class="footer-link">CRM Module</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">NPTEL</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Design</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Marketing</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Finance</a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- SERVICES -->
+
+            <div>
+              <ul>
+                <li><h4>Learning Services</h4></li>
+
+                <li>
+                  <a href="#" class="footer-link">Online Courses</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Expert Instructors</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Student Dashboard</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Course Enrollment</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Certificates</a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- COMPANY -->
+
+            <div>
+              <ul>
+                <li><h4>Company</h4></li>
+
+                <li>
+                  <a href="#" class="footer-link">We Are Hiring</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">FAQ's</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">About Us</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Contact</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+
+    <script src="destination/Courses.js"></script>
+
+    <script>
+      $(document).ready(function () {
+        courseObj.loadCourses(1);
+      });
+    </script>
+
+    <script src="destination/Commonfn.js"></script>
+    <script src="destination/AddToCart.js"></script>
+  </body>
+</html>

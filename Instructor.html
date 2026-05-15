@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instructor Dashboard | QuickLearn</title>
+    <script src="./node_modules/jquery/dist/jquery.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header>
+      <nav
+        class="navbar flex between wrapper"
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 0 20px;
+          background: #1e293b;
+          height: 70px;
+        "
+      >
+        <a
+          href="./Home.html"
+          class="logo"
+          style="color: #38bdf8; text-decoration: none; font-size: 1.5rem"
+        >
+          <i><b>QuickLearn.</b></i>
+        </a>
+
+        <div
+          class="nav-right flex"
+          style="display: flex; align-items: center; gap: 25px"
+        >
+          <a
+            href="./Home.html"
+            style="color: white; text-decoration: none; font-size: 1rem"
+          >
+            <i class="fa-solid fa-house"></i> Home
+          </a>
+
+          <a
+            href="#"
+            class="logout-btn"
+            onclick="logout()"
+            style="color: white; text-decoration: none; font-size: 1rem"
+          >
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <div class="container">
+      <div class="sidebar">
+        <button class="sidebar-btn active" onclick="showSection('courses')">
+          <i class="fa-solid fa-book"></i> My Courses
+        </button>
+        <button class="sidebar-btn" onclick="location.href = 'Home.html'">
+          <i class="fa-solid fa-house"></i> View Site
+        </button>
+      </div>
+
+      <div class="content-area">
+        <div id="courseSection" class="card">
+          <h2>Course Management</h2>
+
+          <div class="form-group">
+            <label>Manage Existing Courses</label>
+            <select id="ddlProId">
+              <option value="">-- Select a Course to Edit --</option>
+            </select>
+          </div>
+
+          <form id="courseForm">
+            <input type="hidden" id="prodId" />
+
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label>Course Title</label>
+                <input
+                  type="text"
+                  id="pname"
+                  placeholder="Enter course title"
+                  required
+                />
+              </div>
+
+              <div class="form-group full-width">
+                <label>Thumbnail URL</label>
+                <input
+                  type="text"
+                  id="pimg"
+                  placeholder="Images/Courses/example.jpg"
+                  required
+                />
+              </div>
+
+              <div class="form-group full-width">
+                <label>Course Description</label>
+                <textarea
+                  id="prodDesc"
+                  rows="4"
+                  placeholder="Briefly describe what students will learn"
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Price (₹)</label>
+                <input type="number" id="pprice" placeholder="0.00" required />
+              </div>
+
+              <div class="form-group">
+                <label>Category</label>
+                <select id="ddlCategory1" required></select>
+              </div>
+            </div>
+
+            <div class="btn-container">
+              <button
+                type="button"
+                class="action-btn btn-secondary"
+                onclick="addCourse()"
+                id="addbtn"
+              >
+                <i class="fa-solid fa-plus"></i> New
+              </button>
+              <button
+                type="button"
+                class="action-btn btn-success"
+                onclick="saveCourse()"
+                id="save"
+              >
+                <i class="fa-solid fa-check"></i> Save
+              </button>
+              <button
+                type="button"
+                class="action-btn btn-primary"
+                onclick="editCourse()"
+                id="edit"
+              >
+                <i class="fa-solid fa-pen-to-square"></i> Edit
+              </button>
+              <button
+                type="button"
+                class="action-btn btn-primary"
+                onclick="updateCourse()"
+                id="update"
+              >
+                <i class="fa-solid fa-rotate"></i> Update
+              </button>
+              <button
+                type="button"
+                class="action-btn btn-danger"
+                onclick="deleteCourse()"
+                id="delete"
+              >
+                <i class="fa-solid fa-trash"></i> Delete
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="destination/Commonfn.js"></script>
+    <script src="destination/Instructor.js"></script>
+  </body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="Home.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learning Management System</title>
+    <script src="./node_modules/jquery/dist/jquery.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar flex between wrapper">
+        <a href="./Home.html" class="logo">
+          <i><b>QuickLearn.</b></i>
+        </a>
+        <ul class="nav-links flex">
+          <li><a href="./Home.html">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+          <li class="dropdown nav-links flex">
+            <a>Courses</a>
+            <ul class="dropdown-menu" id="ddlCategory"></ul>
+          </li>
+        </ul>
+
+        <div class="icons flex">
+          <a href="./addToCart.html" class="cart-icon">
+            <i
+              class="fa-solid fa-cart-arrow-down icon"
+              style="color: rgb(183, 196, 219)"
+            ></i>
+            <span class="cart-Counter">0</span>
+          </a>
+
+          <!-- ENROLLED COURSES -->
+
+          <a href="./UserProfile.html" class="profile-course">
+            <i
+              class="fa-solid fa-book-open icon"
+              style="color: rgb(208, 215, 228)"
+            ></i>
+          </a>
+
+          <!-- Login -->
+          <a href="Login.html" class="login">
+            <i
+              class="fa-solid fa-circle-user icon"
+              style="color: rgb(208, 215, 228)"
+            ></i>
+          </a>
+
+          <a href="#" class="logout" onclick="logout()" style="display: none">
+            <i
+              class="fa-solid fa-right-from-bracket icon"
+              style="color: rgb(208, 215, 228)"
+            ></i>
+          </a>
+
+          <a href="#" class="hamburger">
+            <i
+              class="fa-solid fa-bars icon"
+              style="color: rgb(183, 196, 219)"
+            ></i>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section>
+        <div class="hero-section flex"></div>
+      </section>
+
+      <section>
+        <div class="section-two wrapper">
+          <h3>Popular Categories</h3>
+
+          <div class="section-row">
+            <a href="./Nptel.html">
+              <div class="section-image">
+                <img src="Images/Nptel/DataAnalysis.jpg" alt="Programming" />
+                <h3>Programming</h3>
+              </div>
+            </a>
+            <a href="./Design.html">
+              <div class="section-image">
+                <img src="Images/Design/uiux.webp" alt="UI/UX Design" />
+                <h3>UI/UX Design</h3>
+              </div>
+            </a>
+            <a href="./CRM.html">
+              <div class="section-image">
+                <img src="Images/Crm/Sales.jpg" alt="Dynamic 365 CRM" />
+                <h3>Dynamic 365 CRM</h3>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-container">
+        <div class="flex-wrapper">
+          <div class="footer-wrapper">
+            <a href="" class="logo2"
+              ><i><b>QuickLearn.</b></i></a
+            >
+            <p class="para">
+              Join interactive online courses and learn from industry
+              experts.<br />
+              Start your journey toward success with our LMS platform. [cite:
+              229]
+            </p>
+            <div class="flex gap-2" style="gap: 2rem">
+              <a href="https://x.com/?lang=en-in" class="social-icons">
+                <i
+                  class="fa-brands fa-x-twitter"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-instagram"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-facebook-f"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-google-plus-g"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+            </div>
+          </div>
+          <div class="footer-list">
+            <div>
+              <ul>
+                <li><h4>Our Categories</h4></li>
+                <li><a href="./CRM.html" class="footer-link">CRM Module</a></li>
+                <li><a href="./Nptel.html" class="footer-link">NPTEL</a></li>
+                <li><a href="./Design.html" class="footer-link">Design</a></li>
+                <li><a href="#" class="footer-link">Marketing</a></li>
+                <li><a href="#" class="footer-link">Finance</a></li>
+              </ul>
+            </div>
+            <div>
+              <ul>
+                <li><h4>Learning Services</h4></li>
+                <li><a href="#" class="footer-link">Online Courses</a></li>
+                <li><a href="#" class="footer-link">Expert Instructors</a></li>
+                <li><a href="#" class="footer-link">Student Dashboard</a></li>
+                <li><a href="#" class="footer-link">Course Enrollment</a></li>
+                <li><a href="#" class="footer-link">Certificates</a></li>
+              </ul>
+            </div>
+            <div>
+              <ul>
+                <li><h4>Company</h4></li>
+                <li><a href="#" class="footer-link">We Are Hiring</a></li>
+                <li><a href="#" class="footer-link">FAQ's</a></li>
+                <li><a href="#" class="footer-link">About Us</a></li>
+                <li><a href="#" class="footer-link">Contact</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="destination/Commonfn.js"></script>
+    <script src="destination/AddToCart.js"></script>
+  </body>
+</html>

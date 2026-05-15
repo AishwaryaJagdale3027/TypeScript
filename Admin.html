@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="Admin.css" />
+
+    <!-- jQuery -->
+    <script src="./node_modules/jquery/dist/jquery.min.js"></script>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <div class="header">
+      <h1>Admin Dashboard</h1>
+
+      <p>Welcome, <span id="adminName"></span></p>
+
+      <!-- NAV BUTTONS -->
+      <div class="nav-buttons">
+        <button class="home-btn" onclick="goHome()">Home</button>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="container">
+      <h2>Users Management</h2>
+
+      <table id="userTable">
+        <thead>
+          <tr>
+            <th>User ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Type</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <!-- Data will load here -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SCRIPT -->
+    <script src="destination/Admin.js"></script>
+
+    <!-- NAV FUNCTIONS -->
+    <script>
+      function logout() {
+        sessionStorage.clear();
+        alert("Logged out successfully");
+        window.location.href = "Home.html";
+      }
+
+      function goHome() {
+        window.location.href = "Home.html";
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #08090b;
+}
+
+/* Form Box */
+.form-box {
+  width: 320px;
+  margin: 100px auto;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+/* Heading */
+.form-box h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Labels */
+.form-box label {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* Inputs */
+.form-box input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Radio section */
+.payment-type-container {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+/* Button */
+.form-box button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 10px;
+  background-color: #574964;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.form-box button:hover {
+  background-color: #fbefef;
+  color: #574964;
+}

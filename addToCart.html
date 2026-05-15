@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AddToCart</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="Home.css" />
+    <!-- jQuery -->
+    <script src="./node_modules/jquery/dist/jquery.min.js"></script>
+
+    <style>
+      /* MAIN CART SECTION */
+      .cart-main {
+        padding: 40px 20px;
+        background-color: #f5f5f5;
+        min-height: 100vh;
+      }
+
+      /* HEADING */
+      .cart-main h1 {
+        text-align: center;
+        font-size: 28px;
+        color: #30364f;
+        margin-bottom: 30px;
+      }
+
+      /* CART CONTAINER */
+      #cart-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+      }
+
+      /* PRODUCT CARD */
+      .imges {
+        background-color: #ffffff;
+        width: 250px;
+        padding: 15px;
+        border-radius: 12px;
+        text-align: center;
+        position: relative;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .imges:hover {
+        transform: translateY(-6px);
+      }
+
+      /* REMOVE ICON */
+      .cut-icon {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 18px;
+        color: purple;
+        cursor: pointer;
+      }
+
+      /* IMAGE */
+      .imges img {
+        width: 180px;
+        height: 180px;
+        object-fit: contain;
+        margin-bottom: 10px;
+      }
+
+      /* DESCRIPTION */
+      .img-description {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 8px;
+      }
+
+      /* PRICE */
+      .imgprop div {
+        font-size: 16px;
+        font-weight: bold;
+        margin: 5px 0;
+      }
+
+      /* QUANTITY TEXT */
+      .imgprop span {
+        font-weight: normal;
+      }
+
+      /* BUTTONS */
+      .btn-add {
+        margin: 6px 4px;
+        padding: 7px 12px;
+        border: none;
+        border-radius: 6px;
+        background-color: #38bdf8;
+        color: #fff;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .btn-add:hover {
+        background-color: #f9dfdf;
+        color: black;
+      }
+
+      /* TOTAL BILL BOX */
+      #total-bill-container {
+        max-width: 500px;
+        margin: 30px auto;
+        padding: 18px;
+        background-color: #38bdf8;
+        color: #fff;
+        font-size: 20px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+      }
+
+      /* BUY BUTTON */
+      #buy-now {
+        background-color: #38bdf8;
+        color: white;
+        font-size: 18px;
+        padding: 10px 25px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      #buy-now:hover {
+        background-color: #f9dfdf;
+      }
+
+      /* EMPTY CART TEXT */
+      #cart-container h2 {
+        width: 100%;
+        text-align: center;
+        color: #30364f;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        .imges {
+          width: 80%;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .imges img {
+          width: 140px;
+          height: 140px;
+        }
+
+        #total-bill-container {
+          width: 90%;
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- HEADER PART-->
+    <header>
+      <nav class="navbar flex between wrapper">
+        <a href="./Home.html" class="logo"
+          ><i><b>QuickLearn.</b></i></a
+        >
+
+        <!-- DESKTOP MENU -->
+        <ul class="nav-links flex">
+          <li><a href="./Home.html">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+
+          <li class="dropdown nav-links flex">
+            <a>Categories</a>
+            <ul class="dropdown-menu" id="ddlCategory">
+              <!-- Dynamic categories -->
+            </ul>
+          </li>
+        </ul>
+
+        <!-- ICONS -->
+        <div class="icons flex">
+          <a href="./addToCart.html" class="cart-icon">
+            <i
+              class="fa-solid fa-cart-arrow-down icon"
+              style="color: rgb(183, 196, 219)"
+            ></i>
+            <span class="cart-Counter">0</span>
+          </a>
+          <!-- LOGOUT -->
+          <a href="#" class="logout" onclick="logout()" style="display: none">
+            <i class="fa-solid fa-right-from-bracket icon"></i>
+          </a>
+
+          <!-- HAMBURGER -->
+          <a href="#" class="hamburger">
+            <i class="fa-solid fa-bars icon"></i>
+          </a>
+        </div>
+
+        <!-- MOBILE MENU -->
+        <ul class="mobile-menu">
+          <li>
+            <a href="Login.html" class="login2">
+              <i class="fa-solid fa-circle-user"></i>
+            </a>
+          </li>
+
+          <li><a href="./Home.html">Home</a></li>
+          <li><a href="./AboutUs.html">About</a></li>
+          <li><a href="./ContactUs.html">Contact</a></li>
+
+          <li class="dropdown nav-links flex">
+            <a href="">Categories</a>
+            <ul class="dropdown-menu" id="ddlCategory"></ul>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- MAIN SECTION -->
+    <main style="margin-top: 4.5%" class="cart-main">
+      <!-- <h1 style="text-align: center">Products Added in Your Cart</h1> -->
+
+      <div id="cart-container"></div>
+
+      <!-- TOTAL -->
+      <div id="total-bill-container">
+        <span>Total Bill:</span>
+        <span id="total-bill">₹0.00</span>
+      </div>
+
+      <!-- BUY BUTTON -->
+      <div style="text-align: center; margin-top: 20px">
+        <button id="buy-now">Buy Now</button>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-container">
+        <div class="flex-wrapper">
+          <div class="footer-wrapper">
+            <a href="" class="logo2">
+              <i><b>QuickLearn.</b></i>
+            </a>
+
+            <p class="para">
+              Join interactive online courses and learn from industry experts.
+              <br />
+              Start your journey toward success with our LMS platform.
+            </p>
+
+            <div class="flex gap-2" style="gap: 2rem">
+              <a href="https://x.com/?lang=en-in" class="social-icons">
+                <i
+                  class="fa-brands fa-x-twitter"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-instagram"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-facebook-f"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-google-plus-g"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+            </div>
+          </div>
+          <div class="footer-list">
+            <div>
+              <ul>
+               <ul>
+                <li><h4>Our Categories</h4></li>
+
+                <li>
+                  <a href="#" class="footer-link">CRM Module</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">NPTEL</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Design</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Marketing</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Finance</a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <ul>
+                <li><h4>Learning Services</h4></li>
+
+                <li>
+                  <a href="#" class="footer-link">Online Courses</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Expert Instructors</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Student Dashboard</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Course Enrollment</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Certificates</a>
+                </li>
+              </ul>
+            </div>
+            <div>
+             <ul>
+                <li><h4>Company</h4></li>
+
+                <li>
+                  <a href="#" class="footer-link">We Are Hiring</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">FAQ's</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">About Us</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Contact</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="destination/Commonfn.js"></script>
+    <script src="destination/AddToCart.js"></script>
+  </body>
+</html>

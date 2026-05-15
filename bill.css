@@ -1,0 +1,104 @@
+.bill-container {
+  max-width: 850px;
+  margin: 120px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(87, 73, 100, 0.12);
+  border: 1px solid #e2e8f0;
+}
+
+.bill-container h2 {
+  text-align: center;
+  color: #574964;
+  margin-bottom: 25px;
+  font-size: 2rem;
+}
+
+/* TABLE */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* TABLE HEADER */
+
+th {
+  background: #574964;
+  color: #ffffff;
+  padding: 14px;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+/* TABLE DATA */
+
+td {
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.95rem;
+  background: #ffffff;
+}
+
+/* HOVER EFFECT */
+
+tr:hover td {
+  background: #f8fafc;
+  transition: 0.3s;
+}
+
+/* TOTAL SECTION */
+
+.total-section {
+  margin-top: 25px;
+  text-align: right;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #574964;
+}
+
+/* BUTTON */
+
+button {
+  margin-top: 25px;
+  padding: 12px 28px;
+  background: #574964;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+/* BUTTON HOVER */
+
+button:hover {
+  background: #6d5d7d;
+  transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .bill-container {
+    width: 95%;
+    padding: 20px;
+  }
+
+  th,
+  td {
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+
+  button {
+    width: 100%;
+  }
+}

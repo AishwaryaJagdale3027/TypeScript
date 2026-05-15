@@ -1,0 +1,1389 @@
+//Home.htnl
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="Home.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learning Management System</title>
+    <!-- jQuery -->
+    <script src="./node_modules/jquery/dist/jquery.min.js"></script>
+  </head>
+  <body>
+    <!-- HEADER PART-->
+    <header>
+      <nav class="navbar flex between wrapper">
+        <a href="./Home.html" class="logo"
+          ><i><b>QuickLearn.</b></i></a
+        >
+        <!-- DESKTOP MENU -->
+        <ul class="nav-links flex">
+          <li><a href="./Home.html">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+          <li class="dropdown nav-links flex">
+            <a>Courses</a>
+            <ul class="dropdown-menu" id="ddlCategory">
+              <!-- Dynamic categories -->
+            </ul>
+          </li>
+        </ul>
+
+        <div class="icons flex">
+          <a href="./addToCart.html" class="cart-icon">
+            <i
+              class="fa-solid fa-cart-arrow-down icon"
+              style="color: rgb(183, 196, 219)"
+            ></i>
+            <span class="cart-Counter">0</span>
+          </a>
+
+          <a href="Login.html" class="login">
+            <i
+              class="fa-solid fa-circle-user icon"
+              style="color: rgb(208, 215, 228)"
+            ></i>
+          </a>
+
+          <a href="#" class="logout" onclick="logout()" style="display: none">
+            <i
+              class="fa-solid fa-right-from-bracket icon"
+              style="color: rgb(208, 215, 228)"
+            ></i>
+          </a>
+          <a href="#" class="hamburger">
+            <i
+              class="fa-solid fa-bars icon"
+              style="color: rgb(183, 196, 219)"
+            ></i>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- SECTIONS PART -->
+    <main>
+      <!-- SECTION 1 -->
+      <section>
+        <div class="hero-section flex">
+          <!-- bg image section -->
+        </div>
+      </section>
+      <!-- SECTION 2 courses categories-->
+      <section>
+        <div class="section-two wrapper">
+          <h3>Popular Categories</h3>
+
+          <div class="section-row">
+            <a href="./Nptel.html">
+              <div class="section-image">
+                <img src="Images/Nptel/DataAnalysis.jpg" alt="" />
+                <h3>Programming</h3>
+              </div>
+            </a>
+            <a href="./Design.html">
+              <div class="section-image">
+                <img src="Images/Design/uiux.webp" alt="" />
+                <h3>UI/UX Design</h3>
+              </div>
+            </a>
+            <a href="./CRM.html">
+              <div class="section-image">
+                <img src="Images/Crm/Sales.jpg" alt="" />
+                <h3>Dynamic 365 CRM</h3>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER PART -->
+    <footer>
+      <div class="footer-container">
+        <div class="flex-wrapper">
+          <div class="footer-wrapper">
+            <a href="" class="logo2"
+              ><i><b>QuickLearn.</b></i></a
+            >
+            <p class="para">
+              Join interactive online courses and learn from industry
+              experts.<br />
+              Start your journey toward success with our LMS platform.
+            </p>
+            <div class="flex gap-2" style="gap: 2rem">
+              <a href="https://x.com/?lang=en-in" class="social-icons">
+                <i
+                  class="fa-brands fa-x-twitter"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-instagram"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-facebook-f"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-google-plus-g"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+            </div>
+          </div>
+          <div class="footer-list">
+            <div>
+              <ul>
+                <li><h4>Our Categories</h4></li>
+                <li><a href="#" class="footer-link">CRM Module</a></li>
+                <li><a href="#" class="footer-link">NPTEL</a></li>
+                <li>
+                  <a href="#" class="footer-link">Design</a>
+                </li>
+                <li><a href="#" class="footer-link">Marketing</a></li>
+                <li><a href="#" class="footer-link">Finance</a></li>
+              </ul>
+            </div>
+            <div>
+              <ul>
+                <li><h4>Learning Services</h4></li>
+                <li><a href="#" class="footer-link">Online Courses</a></li>
+                <li><a href="#" class="footer-link">Expert Instructors</a></li>
+                <li><a href="#" class="footer-link">Student Dashboard</a></li>
+                <li><a href="#" class="footer-link">Course Enrollment</a></li>
+                <li><a href="#" class="footer-link">Certificates</a></li>
+              </ul>
+            </div>
+            <div>
+              <ul>
+                <li><h4>Company</h4></li>
+                <li><a href="#" class="footer-link">We Are Hiring</a></li>
+                <li><a href="#" class="footer-link">FAQ's</a></li>
+                <li><a href="#" class="footer-link">About Us</a></li>
+                <li><a href="#" class="footer-link">Contact</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="destination/Commonfn.js"></script>
+    <script src="destination/AddToCart.js"></script>
+  </body>
+</html>
+
+
+//Login.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Form</title>
+    <link rel="stylesheet" href="login.css" />
+    <!-- jQuery -->
+    <script src="./node_modules/jquery/dist/jquery.min.js"></script>
+  </head>
+  <body>
+    <div class="login-container">
+      <h2>Login</h2>
+      <form id="loginform">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter username"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter password"
+            required
+          />
+        </div>
+        <!-- <button id="login-btn" type="submit" class="login-btn">Login</button> -->
+        <!-- <button id="login-btnn" type="button" class="login-btn">Login</button> -->
+        <button
+          id="login-btn"
+          type="button"
+          class="login-btn"
+          onclick="obj.loginUser()"
+        >
+          Login
+        </button>
+        <div class="extra-links">
+          <a href="#">Forgot Password?</a> | <a href="SignUp.html">Sign Up</a>
+        </div>
+      </form>
+    </div>
+    <!-- TypeScript Compiled JS -->
+    <script src="./destination/Login.js"></script>
+  </body>
+</html>
+
+
+
+
+//signup.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up Form</title>
+    <link rel="stylesheet" href="signup.css" />
+    <!-- jQuery -->
+    <script src="./node_modules/jquery/dist/jquery.min.js"></script>
+  </head>
+
+  <body>
+    <div class="signup-container">
+      <!-- LEFT SIDE -->
+      <div class="signup-image">
+        <div class="image-content">
+          <img src="images/heroimage2.png" alt="Signup Image" />
+
+          <h1>Learn. Grow. <span>Succeed.</span></h1>
+
+          <p>Create your account and start your learning journey with us.</p>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE -->
+      <div class="signup-form">
+        <h2>Create Account</h2>
+
+        <form id="signupform">
+          <div class="form-group">
+            <label for="fullname">Full Name</label>
+
+            <input
+              type="text"
+              id="fullname"
+              name="fullname"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter password"
+              minlength="6"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="confirm-password"> Confirm Password </label>
+
+            <input
+              type="password"
+              id="confirm-password"
+              name="confirm-password"
+              placeholder="Confirm password"
+              minlength="6"
+              required
+            />
+          </div>
+          <!-- USER TYPE RADIO BUTTONS -->
+          <div class="form-group">
+            <label>User Type</label>
+
+            <div class="radio-group">
+              <label>
+                <input type="radio" name="usertype" value="1" checked />
+                User
+              </label>
+
+              <label>
+                <input type="radio" name="usertype" value="3" />
+                Instructor
+              </label>
+            </div>
+          </div>
+
+          <!-- <button id="signUp-btn" type="button">Sign Up</button> -->
+          <button
+            id="signUp-btn"
+            type="button"
+            onclick="signUpobj.registerUser()"
+          >
+            Sign Up
+          </button>
+          <div class="login-link">
+            Already have an account?
+            <a href="Login.html">Login</a>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- TS FILE -->
+    <script src="./destination/signUp.js"></script>
+  </body>
+</html>
+
+
+
+
+//CRM.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Courses</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="Home.css" />
+    <link rel="stylesheet" href="category.css" />
+    <!-- jQuery -->
+    <script src="./node_modules/jquery/dist/jquery.min.js"></script>
+  </head>
+
+  <body>
+    <!-- HEADER PART -->
+
+    <header>
+      <nav class="navbar flex between">
+        <!-- LOGO -->
+
+        <a href="./Home.html" class="logo">
+          <i><b>QuickLearn.</b></i>
+        </a>
+
+        <!-- DESKTOP MENU -->
+
+        <ul class="nav-links flex">
+          <li><a href="./Home.html">Home</a></li>
+
+          <li><a href="#">About</a></li>
+
+          <li><a href="#">Contact</a></li>
+
+          <!-- COURSES DROPDOWN -->
+
+          <li class="dropdown nav-links flex">
+            <a>Courses</a>
+
+            <ul class="dropdown-menu" id="ddlCategory">
+              <!-- Dynamic categories -->
+            </ul>
+          </li>
+        </ul>
+
+        <!-- ICONS -->
+
+        <div class="icons flex">
+          <!-- CART -->
+
+          <a href="./addToCart.html" class="cart-icon">
+            <i
+              class="fa-solid fa-cart-arrow-down icon"
+              style="color: rgb(183, 196, 219)"
+            ></i>
+
+            <span class="cart-Counter">0</span>
+          </a>
+
+          <!-- LOGIN -->
+
+          <a href="Login.html" class="login">
+            <i
+              class="fa-solid fa-circle-user icon"
+              style="color: rgb(208, 215, 228)"
+            ></i>
+          </a>
+
+          <!-- LOGOUT -->
+
+          <a href="#" class="logout" onclick="logout()" style="display: none">
+            <i
+              class="fa-solid fa-right-from-bracket icon"
+              style="color: rgb(208, 215, 228)"
+            ></i>
+          </a>
+
+          <!-- HAMBURGER -->
+
+          <a href="#" class="hamburger">
+            <i
+              class="fa-solid fa-bars icon"
+              style="color: rgb(183, 196, 219)"
+            ></i>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN SECTION -->
+
+    <main class="eyeGlass-section">
+      <!-- PAGE HEADING -->
+
+      <div class="headings">
+        <h3>Explore Our Popular Courses</h3>
+
+        <p class="para-eyeglass">
+          Learn from top instructors and build your skills with practical,
+          industry-focused online courses.
+        </p>
+      </div>
+
+      <!-- PRODUCT / COURSE CARDS -->
+
+      <div id="product-Details" class="eyeGlass-row"></div>
+    </main>
+
+    <!-- FOOTER PART -->
+
+    <footer>
+      <div class="footer-container">
+        <div class="flex-wrapper">
+          <!-- LEFT FOOTER -->
+
+          <div class="footer-wrapper">
+            <a href="" class="logo2">
+              <i><b>QuickLearn.</b></i>
+            </a>
+
+            <p class="para">
+              Join interactive online courses and learn from industry experts.
+              <br />
+              Start your journey toward success with our LMS platform.
+            </p>
+
+            <!-- SOCIAL ICONS -->
+
+            <div class="flex gap-2" style="gap: 2rem">
+              <a href="https://x.com/?lang=en-in" class="social-icons">
+                <i
+                  class="fa-brands fa-x-twitter"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-instagram"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-facebook-f"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-google-plus-g"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- RIGHT FOOTER -->
+
+          <div class="footer-list">
+            <!-- CATEGORY -->
+
+            <div>
+              <ul>
+                <li><h4>Our Categories</h4></li>
+
+                <li>
+                  <a href="#" class="footer-link">CRM Module</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">NPTEL</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Design</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Marketing</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Finance</a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- SERVICES -->
+
+            <div>
+              <ul>
+                <li><h4>Learning Services</h4></li>
+
+                <li>
+                  <a href="#" class="footer-link">Online Courses</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Expert Instructors</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Student Dashboard</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Course Enrollment</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Certificates</a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- COMPANY -->
+
+            <div>
+              <ul>
+                <li><h4>Company</h4></li>
+
+                <li>
+                  <a href="#" class="footer-link">We Are Hiring</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">FAQ's</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">About Us</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Contact</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+
+    <script src="destination/Courses.js"></script>
+
+    <script>
+      $(document).ready(function () {
+        courseObj.loadCourses(1);
+      });
+    </script>
+
+    <script src="destination/Commonfn.js"></script>
+    <script src="destination/AddToCart.js"></script>
+  </body>
+</html>
+
+
+
+
+//Nptel.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NPTEL Courses</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="Home.css" />
+    <link rel="stylesheet" href="category.css" />
+
+    <!-- jQuery -->
+    <script src="./node_modules/jquery/dist/jquery.min.js"></script>
+  </head>
+
+  <body>
+    <!-- HEADER PART -->
+
+    <header>
+      <nav class="navbar flex between">
+        <!-- LOGO -->
+
+        <a href="./Home.html" class="logo">
+          <i><b>QuickLearn.</b></i>
+        </a>
+
+        <!-- DESKTOP MENU -->
+
+        <ul class="nav-links flex">
+          <li><a href="./Home.html">Home</a></li>
+
+          <li><a href="#">About</a></li>
+
+          <li><a href="#">Contact</a></li>
+
+          <!-- COURSES DROPDOWN -->
+
+          <li class="dropdown nav-links flex">
+            <a>Courses</a>
+
+            <ul class="dropdown-menu" id="ddlCategory">
+              <!-- Dynamic categories -->
+            </ul>
+          </li>
+        </ul>
+
+        <!-- ICONS -->
+
+        <div class="icons flex">
+          <!-- CART -->
+
+          <a href="./addToCart.html" class="cart-icon">
+            <i
+              class="fa-solid fa-cart-arrow-down icon"
+              style="color: rgb(183, 196, 219)"
+            ></i>
+
+            <span class="cart-Counter">0</span>
+          </a>
+
+          <!-- LOGIN -->
+
+          <a href="Login.html" class="login">
+            <i
+              class="fa-solid fa-circle-user icon"
+              style="color: rgb(208, 215, 228)"
+            ></i>
+          </a>
+
+          <!-- LOGOUT -->
+
+          <a href="#" class="logout" onclick="logout()" style="display: none">
+            <i
+              class="fa-solid fa-right-from-bracket icon"
+              style="color: rgb(208, 215, 228)"
+            ></i>
+          </a>
+
+          <!-- HAMBURGER -->
+
+          <a href="#" class="hamburger">
+            <i
+              class="fa-solid fa-bars icon"
+              style="color: rgb(183, 196, 219)"
+            ></i>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN SECTION -->
+
+    <main class="eyeGlass-section">
+      <!-- PAGE HEADING -->
+
+      <div class="headings">
+        <h3>Explore Our NPTEL Courses</h3>
+
+        <p class="para-eyeglass">
+          Learn programming and technical skills with practical online courses
+          from expert instructors.
+        </p>
+      </div>
+
+      <!-- COURSE CARDS -->
+
+      <div id="product-Details" class="eyeGlass-row"></div>
+    </main>
+
+    <!-- FOOTER PART -->
+
+    <footer>
+      <div class="footer-container">
+        <div class="flex-wrapper">
+          <!-- LEFT FOOTER -->
+
+          <div class="footer-wrapper">
+            <a href="" class="logo2">
+              <i><b>QuickLearn.</b></i>
+            </a>
+
+            <p class="para">
+              Join interactive online courses and learn from industry experts.
+              <br />
+              Start your journey toward success with our LMS platform.
+            </p>
+
+            <!-- SOCIAL ICONS -->
+
+            <div class="flex gap-2" style="gap: 2rem">
+              <a href="https://x.com/?lang=en-in" class="social-icons">
+                <i
+                  class="fa-brands fa-x-twitter"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-instagram"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-facebook-f"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-google-plus-g"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- RIGHT FOOTER -->
+
+          <div class="footer-list">
+            <!-- CATEGORY -->
+
+            <div>
+              <ul>
+                <li><h4>Our Categories</h4></li>
+
+                <li>
+                  <a href="#" class="footer-link">Programming</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">React JS</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">JavaScript</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Data Analysis</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">C#</a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- SERVICES -->
+
+            <div>
+              <ul>
+                <li><h4>Learning Services</h4></li>
+
+                <li>
+                  <a href="#" class="footer-link">Online Courses</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Expert Instructors</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Student Dashboard</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Course Enrollment</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Certificates</a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- COMPANY -->
+
+            <div>
+              <ul>
+                <li><h4>Company</h4></li>
+
+                <li>
+                  <a href="#" class="footer-link">We Are Hiring</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">FAQ's</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">About Us</a>
+                </li>
+
+                <li>
+                  <a href="#" class="footer-link">Contact</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+
+    <script src="destination/Courses.js"></script>
+
+    <script>
+      $(document).ready(function () {
+        courseObj.loadCourses(2);
+      });
+    </script>
+
+    <script src="destination/Commonfn.js"></script>
+    <script src="addToCart.js"></script>
+  </body>
+</html>
+
+
+//Addtocart.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AddToCart</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="Home.css" />
+    <!-- jQuery -->
+    <script src="./node_modules/jquery/dist/jquery.min.js"></script>
+
+    <style>
+      /* MAIN CART SECTION */
+      .cart-main {
+        padding: 40px 20px;
+        background-color: #f5f5f5;
+        min-height: 100vh;
+      }
+
+      /* HEADING */
+      .cart-main h1 {
+        text-align: center;
+        font-size: 28px;
+        color: #30364f;
+        margin-bottom: 30px;
+      }
+
+      /* CART CONTAINER */
+      #cart-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+      }
+
+      /* PRODUCT CARD */
+      .imges {
+        background-color: #ffffff;
+        width: 250px;
+        padding: 15px;
+        border-radius: 12px;
+        text-align: center;
+        position: relative;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .imges:hover {
+        transform: translateY(-6px);
+      }
+
+      /* REMOVE ICON */
+      .cut-icon {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 18px;
+        color: purple;
+        cursor: pointer;
+      }
+
+      /* IMAGE */
+      .imges img {
+        width: 180px;
+        height: 180px;
+        object-fit: contain;
+        margin-bottom: 10px;
+      }
+
+      /* DESCRIPTION */
+      .img-description {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 8px;
+      }
+
+      /* PRICE */
+      .imgprop div {
+        font-size: 16px;
+        font-weight: bold;
+        margin: 5px 0;
+      }
+
+      /* QUANTITY TEXT */
+      .imgprop span {
+        font-weight: normal;
+      }
+
+      /* BUTTONS */
+      .btn-add {
+        margin: 6px 4px;
+        padding: 7px 12px;
+        border: none;
+        border-radius: 6px;
+        background-color: #574964;
+        color: #fff;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .btn-add:hover {
+        background-color: #f9dfdf;
+        color: black;
+      }
+
+      /* TOTAL BILL BOX */
+      #total-bill-container {
+        max-width: 500px;
+        margin: 30px auto;
+        padding: 18px;
+        background-color: #574964;
+        color: #fff;
+        font-size: 20px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+      }
+
+      /* BUY BUTTON */
+      #buy-now {
+        background-color: #574964;
+        color: white;
+        font-size: 18px;
+        padding: 10px 25px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      #buy-now:hover {
+        background-color: #f9dfdf;
+      }
+
+      /* EMPTY CART TEXT */
+      #cart-container h2 {
+        width: 100%;
+        text-align: center;
+        color: #30364f;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        .imges {
+          width: 80%;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .imges img {
+          width: 140px;
+          height: 140px;
+        }
+
+        #total-bill-container {
+          width: 90%;
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- HEADER PART-->
+    <header>
+      <nav class="navbar flex between wrapper">
+        <a href="./Home.html" class="logo"
+          ><i><b>CosmoBeauty.</b></i></a
+        >
+
+        <!-- DESKTOP MENU -->
+        <ul class="nav-links flex">
+          <li><a href="./Home.html">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+
+          <li class="dropdown nav-links flex">
+            <a>Categories</a>
+            <ul class="dropdown-menu" id="ddlCategory">
+              <!-- Dynamic categories -->
+            </ul>
+          </li>
+        </ul>
+
+        <!-- ICONS -->
+        <div class="icons flex">
+          <a href="./addToCart.html" class="cart-icon">
+            <i
+              class="fa-solid fa-cart-arrow-down icon"
+              style="color: rgb(183, 196, 219)"
+            ></i>
+            <span class="cart-Counter">0</span>
+          </a>
+          <!-- LOGOUT -->
+          <a href="#" class="logout" onclick="logout()" style="display: none">
+            <i class="fa-solid fa-right-from-bracket icon"></i>
+          </a>
+
+          <!-- HAMBURGER -->
+          <a href="#" class="hamburger">
+            <i class="fa-solid fa-bars icon"></i>
+          </a>
+        </div>
+
+        <!-- MOBILE MENU -->
+        <ul class="mobile-menu">
+          <li>
+            <a href="Login.html" class="login2">
+              <i class="fa-solid fa-circle-user"></i>
+            </a>
+          </li>
+
+          <li><a href="./Home.html">Home</a></li>
+          <li><a href="./AboutUs.html">About</a></li>
+          <li><a href="./ContactUs.html">Contact</a></li>
+
+          <li class="dropdown nav-links flex">
+            <a href="">Categories</a>
+            <ul class="dropdown-menu" id="ddlCategory"></ul>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- MAIN SECTION -->
+    <main style="margin-top: 4.5%" class="cart-main">
+      <h1 style="text-align: center">Products Added in Your Cart</h1>
+
+      <div id="cart-container"></div>
+
+      <!-- TOTAL -->
+      <div id="total-bill-container">
+        <span>Total Bill:</span>
+        <span id="total-bill">₹0.00</span>
+      </div>
+
+      <!-- BUY BUTTON -->
+      <div style="text-align: center; margin-top: 20px">
+        <button id="buy-now">Buy Now</button>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-container">
+        <div class="flex-wrapper">
+          <div class="footer-wrapper">
+            <a href="" class="logo2"
+              ><i><b>CosmoBeauty.</b></i></a
+            >
+            <p class="para">
+              Premium Cosmetics Products Now Available<br />
+              designed for comfort and clarity.
+            </p>
+            <div class="flex gap-2" style="gap: 2rem">
+              <a href="https://x.com/?lang=en-in" class="social-icons">
+                <i
+                  class="fa-brands fa-x-twitter"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-instagram"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-facebook-f"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+              <a href="" class="social-icons">
+                <i
+                  class="fa-brands fa-google-plus-g"
+                  style="color: rgb(32, 38, 49)"
+                ></i>
+              </a>
+            </div>
+          </div>
+          <div class="footer-list">
+            <div>
+              <ul>
+                <li><h4>Our Categories</h4></li>
+                <li><a href="#" class="footer-link">Lipstic</a></li>
+                <li><a href="#" class="footer-link">Foundation</a></li>
+                <li><a href="#" class="footer-link">Blush</a></li>
+                <li><a href="#" class="footer-link">Eyeliner</a></li>
+                <li><a href="#" class="footer-link">Maskara</a></li>
+              </ul>
+            </div>
+            <div>
+              <ul>
+                <li><h4>Services</h4></li>
+                <li><a href="#" class="footer-link">Store Locator</a></li>
+                <li><a href="#" class="footer-link">Buying Guide</a></li>
+                <li><a href="#" class="footer-link">Frame Size</a></li>
+                <li><a href="#" class="footer-link">Special Offers</a></li>
+              </ul>
+            </div>
+            <div>
+              <ul>
+                <li><h4>Company</h4></li>
+                <li><a href="#" class="footer-link">We Are Hiring</a></li>
+                <li><a href="#" class="footer-link">FAQ's</a></li>
+                <li><a href="#" class="footer-link">About Us</a></li>
+                <li><a href="#" class="footer-link">Contact</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="destination/Commonfn.js"></script>
+    <script src="destination/AddToCart.js"></script>
+  </body>
+</html>
+
+
+
+//Payment.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment</title>
+
+    <link rel="stylesheet" href="Payment.css" />
+    <link rel="stylesheet" href="Home.css" />
+
+    <script
+      src="https://code.jquery.com/jquery-4.0.0.js"
+      integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U="
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <div id="navbar"></div>
+
+    <div class="form-box">
+      <h4>Payment Details</h4>
+
+      <div class="payment-type-container">
+        <label>Debit</label>
+        <input type="radio" name="paymentType" checked />
+
+        <label>Credit</label>
+        <input type="radio" name="paymentType" />
+      </div>
+
+      <form id="paymentForm">
+        <label>Card Number</label>
+        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" />
+
+        <label>Card Holder Name</label>
+        <input type="text" id="cardName" placeholder="Enter name" />
+
+        <label>Expiry Date</label>
+        <input type="text" id="expiryDate" placeholder="MM/YY" />
+
+        <label>CVV</label>
+        <input type="password" id="cvv" placeholder="123" />
+
+        <button type="button" id="place-order-btn">Place Order</button>
+      </form>
+    </div>
+
+    <script src="destination/Commonfn.js"></script>
+    <script src="Payment.js"></script>
+  </body>
+</html>
+
+
+//Bill.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bill Page</title>
+
+    <link rel="stylesheet" href="Home.css" />
+    <link rel="stylesheet" href="bill.css" />
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  </head>
+
+  <body>
+    <div class="bill-container">
+      <h2>Invoice</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+
+        <tbody id="billBody"></tbody>
+      </table>
+
+      <h3>Total: ₹ <span id="totalAmount">0</span></h3>
+
+      <button onclick="confirmOrder()">Confirm Order</button>
+    </div>
+
+    <script src="destination/Bill.js"></script>
+  </body>
+</html>
+
+
+
+//Admin.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="Admin.css" />
+
+    <!-- jQuery -->
+    <script src="./node_modules/jquery/dist/jquery.min.js"></script>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <div class="header">
+      <h1>Admin Dashboard</h1>
+
+      <p>Welcome, <span id="adminName"></span></p>
+
+      <!-- NAV BUTTONS -->
+      <div class="nav-buttons">
+        <button class="home-btn" onclick="goHome()">Home</button>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="container">
+      <h2>Users Management</h2>
+
+      <table id="userTable">
+        <thead>
+          <tr>
+            <th>User ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Type</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <!-- Data will load here -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SCRIPT -->
+    <script src="destination/Admin.js"></script>
+
+    <!-- NAV FUNCTIONS -->
+    <script>
+      function logout() {
+        sessionStorage.clear();
+        alert("Logged out successfully");
+        window.location.href = "Home.html";
+      }
+
+      function goHome() {
+        window.location.href = "Home.html";
+      }
+    </script>
+  </body>
+</html>
